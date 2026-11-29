@@ -80,6 +80,15 @@ class Measurement
         return $this;
     }
 
+    public function getFahrenheit(): ?float
+    {
+        if ($this->getTemperatureC() === null) {
+            return null;
+        }
+
+        return ($this->getTemperatureC() * 9 / 5) + 32;
+    }
+
     public function getCloudinessPct(): ?string
     {
         return $this->cloudiness_pct;
